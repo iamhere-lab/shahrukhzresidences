@@ -204,7 +204,7 @@
     track("form_submit", { form_id: formId, intent: intent, configuration: config || "not_specified" });
 
     var phoneKey = v.cc + v.digits;
-    if (hasLead(phoneKey)) {
+    if (CFG.blockRepeatLeads !== false && hasLead(phoneKey)) { // switch off in config.js (blockRepeatLeads) while testing
       track("lead_duplicate_blocked", { form_id: formId, intent: intent });
       showSuccess(form, v.name, true, intent);
       return;

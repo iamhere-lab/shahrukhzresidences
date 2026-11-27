@@ -15,6 +15,11 @@ window.SS_CONFIG = {
   leadEndpointMode: "form",
   leadEndpointSimpleRequest: false,
 
+  /* Repeat-enquiry guard: true = the same phone number from the same browser (within 30 days)
+   * gets "We already have your enquiry" and is not sent again. false = every submit is sent
+   * (TESTING ONLY: turned off while checking the Google Ads conversion; set back to true after). */
+  blockRepeatLeads: false,
+
   /* Redirect here after a confirmed submission. Empty = inline success message. */
   thankYouUrl: "thank-you.html",
 
